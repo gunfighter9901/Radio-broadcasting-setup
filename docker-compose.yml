@@ -1,0 +1,41 @@
+name: azuracast
+services:
+  web:
+    container_name: azuracast
+    image: ghcr.io/azuracast/azuracast:stable
+    ports:
+      - "127.0.0.1:8080:80"   # web UI, API, stream and Web DJ all use this
+    env_file:
+      - azuracast.env
+      - .env
+    volumes:
+      # POC patch: add `timeout = 86400.0` to input.harbor so the Web DJ
+      # source is not dropped after 30s without audio (Liquidsoap default).
+      - ./patches/ConfigWriter.php:/var/azuracast/www/backend/src/Radio/Backend/Liquidsoap/ConfigWriter.php:ro
+      - station_data:/var/azuracast/stations
+      - backups:/var/azuracast/backups
+      - db_data:/var/lib/mysql
+      - www_uploads:/var/azuracast/storage/uploads
+      - shoutcast2_install:/var/azuracast/storage/shoutcast2
+      - stereo_tool_install:/var/azuracast/storage/stereo_tool
+      - rsas_install:/var/azuracast/storage/rsas
+      - geolite_install:/var/azuracast/storage/geoip
+      - sftpgo_data:/var/azuracast/storage/sftpgo
+      - acme:/var/azuracast/storage/acme
+    restart: unless-stopped
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+
+volumes:
+  station_data: {}
+  backups: {}
+  db_data: {}
+  www_uploads: {}
+  shoutcast2_install: {}
+  stereo_tool_install: {}
+  rsas_install: {}
+  geolite_install: {}
+  sftpgo_data: {}
+  acme: {}

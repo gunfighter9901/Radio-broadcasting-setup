@@ -1,0 +1,7 @@
+.serveo.log
+.start-poc.out
+.cloudflared.log
+headers.txt
+sample.aac
+.start-poc.pid
+.DS_Store
